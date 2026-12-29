@@ -39,7 +39,7 @@ public class Shooting : MonoBehaviour
         if (selectedCard.use())
         {
             useCard(selectedCard);
-            cardManager.UpdateHandUI();
+            deckManager.removeUsedCards();
         }
     }
 

@@ -17,12 +17,12 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.CompareTag("damage"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
             collision.gameObject.GetComponent<EnemyBase>().takeDamage(1);
         }
 
-        Debug.Log("Hit object: " + collision.gameObject.name + " with tag: " + collision.gameObject.tag);
+        // Debug.Log("Hit object: " + collision.gameObject.name + " with tag: " + collision.gameObject.tag);
 
         if (!collision.gameObject.CompareTag("Player") && !collision.gameObject.CompareTag("bullet") && !collision.gameObject.CompareTag("Ignore"))
         {

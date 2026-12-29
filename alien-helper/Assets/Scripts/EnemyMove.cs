@@ -4,9 +4,12 @@ using UnityEngine.UIElements;
 
 public class EnemyMove : MonoBehaviour
 {
-    public float speed = 2f;
+    public float wanderSpeed = 2f;
+    public float chaseSpeed = 5f;
+    private float currentSpeed;
     public float changeDirection = 3f;
-    private Vector3 moveDirection;
+    public float stopDistance = 1.5f;
+
     private float timer;
 
     private Transform player;
@@ -22,26 +25,38 @@ public class EnemyMove : MonoBehaviour
 
     void Update()
     {
-        transform.position += transform.forward * speed * Time.deltaTime;
+        bool move = true;
 
         if (shouldFollow && player)
         {
-            Vector3 directionToPlayer = (player.position - transform.position).normalized;
+            Vector3 directionToPlayer = (player.position - transform.position);
             directionToPlayer.y = 0f;
 
-            targetRotation = Quaternion.LookRotation(directionToPlayer);
+            if (directionToPlayer.sqrMagnitude > stopDistance)
+            {
+                targetRotation = Quaternion.LookRotation(directionToPlayer);
+            }
+
+            currentSpeed = chaseSpeed;
+            move = directionToPlayer.magnitude > stopDistance;
         }
         else
         {
             timer += Time.deltaTime;
             if (timer >= changeDirection)
             {
+                currentSpeed = wanderSpeed;
                 PickNewDirection();
                 timer = 0f;
             }
         }
 
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 5f * Time.deltaTime);
+
+        if (move)
+        {
+            transform.position += transform.forward * currentSpeed * Time.deltaTime;
+        }
     }
 
     public void setShouldFollow(bool sf)

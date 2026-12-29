@@ -80,9 +80,9 @@ public class HerdBoid : MonoBehaviour
         }
 
         // 5. animations
-        bool moving = velocity.magnitude > idleSpeedThreshold;
-        animator.SetBool(walkParam, moving);
-        animator.SetBool(idleParam, !moving);
+        //bool moving = velocity.magnitude > idleSpeedThreshold;
+        //animator.SetBool(walkParam, moving);
+        //animator.SetBool(idleParam, !moving);
     }
 
     // boid Stuff

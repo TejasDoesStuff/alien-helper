@@ -8,6 +8,7 @@ public class DeckManager : MonoBehaviour
 {
     public List<Card> deck = new List<Card>();
     public List<Card> hand = new List<Card>();
+    public List<Card> discardPile = new List<Card>();
     public int handSize = 5;
     public int currentIndex = 0;
     public int deckSize = 20;
@@ -15,6 +16,7 @@ public class DeckManager : MonoBehaviour
     public CardManager cardManager;
 
     public TMP_Text deckText;
+    public TMP_Text discardText;
 
     void Start()
     {
@@ -23,28 +25,54 @@ public class DeckManager : MonoBehaviour
 
     public void drawHand()
     {
+        discardPile.AddRange(hand);
         hand.Clear();
-        for (int i = 0; i < handSize && deck.Count > 0; i++)
+
+        while (hand.Count < handSize)
         {
-            Card drawn = deck[0];
-            hand.Add(drawn);
+            if (deck.Count == 0)
+            {
+                reshuffle();
+            }
+
+            hand.Add(deck[0]);
             deck.RemoveAt(0);
+
+            refreshUI();
         }
-
-        cardManager.UpdateHandUI();
-
-        deckText.text = deck.Count.ToString();
     }
 
     public Card getCard()
     {
-        return hand[currentIndex];
+        return currentIndex < hand.Count ? hand[currentIndex] : null;
     }
 
     public void removeUsedCards()
     {
-        hand.RemoveAll(c => c.isUsed());
+        if (hand.Count > 0 && hand.TrueForAll(c => c.isUsed()))
+            drawHand();
+        else
+            refreshUI();
+    }
+
+    void reshuffle()
+    {
+        foreach (Card c in discardPile) c.ResetUses();
+        deck.AddRange(discardPile);
+        discardPile.Clear();
+
+        for (int i = deck.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (deck[i], deck[j]) = (deck[j], deck[i]);
+        }
+    }
+
+    void refreshUI()
+    {
         cardManager.UpdateHandUI();
+        deckText.text = deck.Count.ToString();
+        discardText.text = discardPile.Count.ToString();
     }
 
     public void printHand()

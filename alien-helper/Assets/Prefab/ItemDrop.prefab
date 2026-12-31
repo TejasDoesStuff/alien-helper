@@ -173,3 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemCount: 1
   inventoryManager: {fileID: 0}
+  magnetRange: 4
+  flySpeed: 12
+  bobHeight: 0.05
+  bobSpeed: 3

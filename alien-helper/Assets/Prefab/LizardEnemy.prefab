@@ -374,7 +374,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 0
   damagedColor: {r: 1, g: 0, b: 0, a: 1}
-  originalColor: {r: 1, g: 1, b: 1, a: 1}
   dropPrefab: {fileID: 9111861222096572463, guid: 11875c9926eb72a4ea36cda4b1337cfa, type: 3}
 --- !u!114 &5118177773487461402
 MonoBehaviour:
@@ -411,7 +410,7 @@ MonoBehaviour:
   windUp: 0.3
   jumpForce: 10
   upForce: 4
-  hitRadius: 1
+  hitRadius: 2
   recovery: 0.5
 --- !u!54 &665171214311905608
 Rigidbody:

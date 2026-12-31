@@ -996,6 +996,7 @@ MonoBehaviour:
   whatIsGround:
     serializedVersion: 2
     m_Bits: 1024
+  groundDrag: 5
   orientation: {fileID: 1180835810}
   deckManager: {fileID: 1723188813}
   cardManager: {fileID: 1429904114}
@@ -1821,7 +1822,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1377220262}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 1451775b77a715b4a95187146ca96d76, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

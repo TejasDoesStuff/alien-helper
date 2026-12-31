@@ -22,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     private float lastGroundedTime;
     private float jumpBufferCounter;
 
+    public float groundDrag = 5f;
+
     public Transform orientation;
 
     private float horizontalInput;
@@ -43,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
     {
         // ground check
         grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.3f, whatIsGround);
+        rb.linearDamping = (grounded && rb.linearVelocity.y <= 0.1f) ? groundDrag : 0f;
 
         // coyote time
         if (grounded)

@@ -7,7 +7,7 @@ public class ItemPickup : MonoBehaviour
 
     public float magnetRange = 4f;
     public float flySpeed = 12f;
-    public float bobHeight = .2f;
+    public float bobHeight = .05f;
     public float bobSpeed = 3f;
 
     private Transform player;
